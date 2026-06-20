@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sociolinguistics — A Comprehensive Resource</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─── TOKENS ──────────────────────────────────────────────────── */
+  :root {
+    --blue-950: #020c1b;
+    --blue-900: #0a1f3c;
+    --blue-800: #0f3460;
+    --blue-700: #1a4f8a;
+    --blue-600: #1e6bb5;
+    --blue-500: #2980d9;
+    --blue-400: #5ba3e8;
+    --blue-300: #93c5f5;
+    --blue-200: #bfdbfe;
+    --blue-100: #dbeafe;
+    --blue-050: #eff6ff;
+
+    --white: #ffffff;
+    --ink: #020c1b;
+
+    --display: 'Playfair Display', Georgia, serif;
+    --body: 'Inter', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+
+    --radius: 6px;
+    --radius-lg: 14px;
+    --transition: 220ms cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ─── RESET & BASE ────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    background: #f0f5ff;
+    color: var(--blue-950);
+    line-height: 1.75;
+    font-size: 16.5px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue-600); text-decoration: none; }
+  a:hover { color: var(--blue-800); }
+
+  /* ─── NAV ─────────────────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--blue-900);
+    border-bottom: 2px solid var(--blue-700);
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--display); font-size: 1.1rem; font-weight: 700;
+    color: var(--blue-200); letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex; gap: 0; list-style: none; overflow-x: auto;
+  }
+  .nav-links a {
+    display: block; padding: .35rem .75rem;
+    color: var(--blue-300); font-size: .78rem; font-weight: 500;
+    letter-spacing: .04em; text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--white); border-color: var(--blue-400); }
+
+  /* ─── HERO ────────────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 60%, var(--blue-700) 100%);
+    min-height: 88vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 6rem 2rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232980d9' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: .82rem; color: var(--blue-300);
+    letter-spacing: .18em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    background: rgba(41,128,217,.2); padding: .3rem 1rem; border-radius: 100px;
+    display: inline-block; border: 1px solid rgba(41,128,217,.4);
+  }
+  .hero h1 {
+    font-family: var(--display); font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white); margin-bottom: 1.2rem;
+  }
+  .hero h1 span { color: var(--blue-300); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem); color: var(--blue-200);
+    max-width: 680px; margin: 0 auto 2.5rem; font-weight: 300;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+  }
+  .tag {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    color: var(--blue-200); font-size: .78rem; font-weight: 500;
+    padding: .3rem .85rem; border-radius: 100px; letter-spacing: .04em;
+  }
+
+  /* ─── SECTION WRAPPER ─────────────────────────────────────────── */
+  section { padding: 5rem 2rem; }
+  section:nth-child(even) { background: #ffffff; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono); font-size: .75rem; color: var(--blue-500);
+    letter-spacing: .18em; text-transform: uppercase;
+    margin-bottom: .6rem; display: block;
+  }
+  .section-title {
+    font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--blue-900); margin-bottom: 1rem;
+  }
+  .section-intro {
+    color: var(--blue-800); font-size: 1.05rem; max-width: 720px;
+    margin-bottom: 3rem; line-height: 1.8;
+  }
+  .section-title-line {
+    width: 48px; height: 3px; background: var(--blue-500); margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+
+  /* ─── DEFINITION BOX ──────────────────────────────────────────── */
+  .definition-box {
+    background: var(--blue-900); color: var(--blue-100);
+    border-left: 5px solid var(--blue-400);
+    padding: 2rem 2.5rem; border-radius: var(--radius-lg);
+    margin-bottom: 2.5rem;
+  }
+  .definition-box p { font-size: 1.1rem; line-height: 1.8; }
+  .definition-box cite {
+    display: block; margin-top: .8rem; font-size: .82rem;
+    color: var(--blue-300); font-style: normal; font-family: var(--mono);
+  }
+
+  /* ─── CONCEPT GRID ────────────────────────────────────────────── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.6rem;
+  }
+  .concept-card {
+    background: var(--white);
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+    position: relative; overflow: hidden;
+  }
+  section:nth-child(even) .concept-card {
+    background: var(--blue-050);
+    border-color: var(--blue-200);
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue-600), var(--blue-300));
+    opacity: 0; transition: opacity var(--transition);
+  }
+  .concept-card:hover { box-shadow: 0 10px 36px rgba(10,31,60,.14); transform: translateY(-3px); border-color: var(--blue-400); }
+  .concept-card:hover::before { opacity: 1; }
+  .concept-card-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .concept-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--blue-800); color: var(--white);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: .85rem; font-weight: 500;
+    line-height: 1;
+  }
+  .concept-icon {
+    width: 38px; height: 38px;
+    background: var(--blue-100); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; flex-shrink: 0;
+  }
+  .concept-card h3 {
+    font-family: var(--display); font-size: 1.18rem; font-weight: 700;
+    color: var(--blue-950); margin-bottom: 0; line-height: 1.25;
+    padding-top: .3rem;
+  }
+  .concept-card > p, .concept-body { font-size: .93rem; color: var(--blue-800); line-height: 1.75; margin-bottom: .6rem; }
+  .sub-concepts {
+    margin: .9rem 0 .4rem; padding: 0; list-style: none;
+    border-top: 1px solid var(--blue-100); padding-top: .9rem;
+  }
+  section:nth-child(even) .sub-concepts { border-color: var(--blue-200); }
+  .sub-concepts li {
+    display: grid; grid-template-columns: auto 1fr; gap: .5rem;
+    padding: .45rem 0; border-bottom: 1px solid var(--blue-100);
+    font-size: .88rem; color: var(--blue-800); line-height: 1.55;
+  }
+  section:nth-child(even) .sub-concepts li { border-color: var(--blue-200); }
+  .sub-concepts li:last-child { border-bottom: none; }
+  .sub-label {
+    font-family: var(--mono); font-size: .73rem; font-weight: 500;
+    color: var(--white); background: var(--blue-600);
+    border-radius: 4px; padding: .15rem .45rem;
+    white-space: nowrap; height: fit-content; margin-top: .1rem;
+    align-self: start;
+  }
+  .concept-card .example {
+    margin-top: .9rem; padding: .65rem 1rem;
+    background: var(--blue-900); border-radius: var(--radius);
+    font-size: .82rem; color: var(--blue-200); font-family: var(--mono);
+    border-left: 3px solid var(--blue-400);
+    line-height: 1.55;
+  }
+  section:nth-child(even) .concept-card .example {
+    background: var(--blue-900);
+  }
+
+  /* ─── TWO COLUMN LAYOUT ───────────────────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ─── SOCIAL FACTORS TABLE ────────────────────────────────────── */
+  .factor-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  .factor-table th {
+    background: var(--blue-800); color: var(--white);
+    padding: .9rem 1.1rem; text-align: left; font-size: .82rem;
+    letter-spacing: .06em; text-transform: uppercase; font-weight: 600;
+    font-family: var(--mono);
+  }
+  .factor-table th:first-child { border-radius: var(--radius) 0 0 0; }
+  .factor-table th:last-child { border-radius: 0 var(--radius) 0 0; }
+  .factor-table td {
+    padding: .85rem 1.1rem; border-bottom: 1px solid var(--blue-200);
+    font-size: .92rem; color: var(--blue-950);
+    vertical-align: top;
+  }
+  .factor-table tr:last-child td { border-bottom: none; }
+  .factor-table tr:nth-child(even) td { background: var(--blue-050); }
+  .factor-table tr:hover td { background: var(--blue-100); }
+  .factor-badge {
+    display: inline-block; padding: .2rem .6rem;
+    background: var(--blue-600); color: var(--white);
+    border-radius: 100px; font-size: .72rem; font-weight: 600;
+    font-family: var(--mono); white-space: nowrap;
+  }
+
+  /* ─── FIGURE CARDS ────────────────────────────────────────────── */
+  .figures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.4rem;
+  }
+  .figure-card {
+    background: var(--white);
+    border: 1px solid var(--blue-100);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .figure-card:hover { box-shadow: 0 8px 32px rgba(10,31,60,.12); transform: translateY(-2px); }
+  .figure-initials {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+    color: var(--white); font-family: var(--display); font-size: 1.2rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; flex-shrink: 0;
+  }
+  .figure-card h3 {
+    font-family: var(--display); font-size: 1.05rem; font-weight: 700;
+    color: var(--blue-900); margin-bottom: .2rem;
+  }
+  .figure-years {
+    font-family: var(--mono); font-size: .75rem; color: var(--blue-400);
+    margin-bottom: .7rem;
+  }
+  .figure-card p { font-size: .9rem; color: var(--blue-900); line-height: 1.68; }
+  .figure-tag {
+    display: inline-block; margin-top: .8rem; padding: .2rem .65rem;
+    background: var(--blue-100); color: var(--blue-700);
+    border-radius: 100px; font-size: .73rem; font-weight: 500;
+  }
+
+  /* ─── COMPARISON ──────────────────────────────────────────────── */
+  .compare-wrapper {
+    display: grid; grid-template-columns: 1fr 64px 1fr; gap: 0;
+    align-items: start; margin-top: 1rem;
+  }
+  @media (max-width: 700px) {
+    .compare-wrapper { grid-template-columns: 1fr; }
+    .compare-vs { display: none; }
+  }
+  .compare-panel {
+    border-radius: var(--radius-lg);
+    padding: 2rem; border: 1px solid var(--blue-200);
+  }
+  .compare-panel.left { background: var(--blue-900); color: var(--blue-100); border-color: var(--blue-700); }
+  .compare-panel.right { background: #ffffff; color: var(--blue-950); }
+  .compare-panel h3 {
+    font-family: var(--display); font-size: 1.25rem; font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+  .compare-panel.left h3 { color: var(--blue-200); }
+  .compare-panel.right h3 { color: var(--blue-950); }
+  .compare-list { list-style: none; }
+  .compare-list li {
+    padding: .55rem 0; border-bottom: 1px solid rgba(255,255,255,.08);
+    font-size: .92rem; display: flex; gap: .7rem; align-items: flex-start;
+  }
+  .compare-panel.right .compare-list li { border-color: var(--blue-200); color: var(--blue-950); }
+  .compare-list li::before { content: '◆'; flex-shrink: 0; }
+  .compare-panel.left .compare-list li::before { color: var(--blue-400); }
+  .compare-panel.right .compare-list li::before { color: var(--blue-600); }
+  .compare-vs {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 1.2rem; font-weight: 900;
+    color: var(--blue-500);
+  }
+
+  /* ─── TOOLS GRID ──────────────────────────────────────────────── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .tool-card {
+    background: var(--blue-900);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    border: 1px solid var(--blue-700);
+    transition: background var(--transition), transform var(--transition);
+  }
+  .tool-card:hover { background: var(--blue-800); transform: translateY(-2px); }
+  .tool-card h4 {
+    font-family: var(--mono); font-size: .9rem; color: var(--blue-200);
+    margin-bottom: .4rem; font-weight: 500;
+  }
+  .tool-card p { font-size: .82rem; color: var(--blue-400); line-height: 1.6; }
+  .tool-type {
+    font-size: .7rem; font-family: var(--mono);
+    color: var(--blue-500); margin-bottom: .5rem; display: block;
+    text-transform: uppercase; letter-spacing: .1em;
+  }
+
+  /* ─── TIMELINE ────────────────────────────────────────────────── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--blue-500), var(--blue-200));
+  }
+  .timeline-item {
+    position: relative; padding: 0 0 2.5rem 2rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -2rem; top: .25rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--blue-500); border: 2px solid var(--blue-200);
+    margin-left: -5px;
+  }
+  .timeline-year {
+    font-family: var(--mono); font-size: .78rem; color: var(--blue-500);
+    letter-spacing: .1em; margin-bottom: .3rem; display: block;
+  }
+  .timeline-item h4 {
+    font-family: var(--display); font-size: 1.05rem; font-weight: 700;
+    color: var(--blue-950); margin-bottom: .4rem;
+  }
+  .timeline-item p { font-size: .92rem; color: var(--blue-900); line-height: 1.72; }
+
+  /* ─── FUTURE CARDS ────────────────────────────────────────────── */
+  .future-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .future-card {
+    background: linear-gradient(135deg, var(--blue-900), var(--blue-800));
+    border: 1px solid var(--blue-700);
+    border-radius: var(--radius-lg); padding: 2rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .future-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(2,12,27,.3); }
+  .future-card .num {
+    font-family: var(--display); font-size: 2.5rem; font-weight: 900;
+    color: var(--blue-700); line-height: 1; margin-bottom: .8rem;
+  }
+  .future-card h4 { font-family: var(--display); font-size: 1.1rem; color: var(--blue-200); margin-bottom: .6rem; font-weight: 700; }
+  .future-card p { font-size: .88rem; color: var(--blue-400); line-height: 1.65; }
+
+  /* ─── APPLICATIONS ────────────────────────────────────────────── */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.4rem;
+  }
+  .app-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--blue-100);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .app-card:hover { box-shadow: 0 8px 32px rgba(10,31,60,.1); transform: translateY(-2px); }
+  .app-card-header {
+    background: var(--blue-700);
+    padding: 1.2rem 1.6rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .app-card-header .icon { font-size: 1.4rem; }
+  .app-card-header h3 {
+    font-family: var(--display); font-size: 1rem; font-weight: 700;
+    color: var(--white);
+  }
+  .app-card-body { padding: 1.4rem 1.6rem; }
+  .app-card-body p { font-size: .92rem; color: var(--blue-950); line-height: 1.7; }
+  .app-card-body ul { margin-top: .8rem; padding-left: 1.2rem; }
+  .app-card-body ul li { font-size: .9rem; color: var(--blue-800); margin-bottom: .3rem; }
+
+  /* ─── REFERENCES ──────────────────────────────────────────────── */
+  .ref-list { list-style: none; }
+  .ref-list li {
+    padding: 1rem 0; border-bottom: 1px solid var(--blue-200);
+    font-size: .92rem; color: var(--blue-950); line-height: 1.75;
+    padding-left: 2rem; position: relative;
+  }
+  .ref-list li::before {
+    content: counter(ref-count);
+    counter-increment: ref-count;
+    position: absolute; left: 0; top: 1rem;
+    font-family: var(--mono); font-size: .75rem; color: var(--blue-700);
+    background: var(--blue-100); border-radius: 4px;
+    width: 1.4rem; height: 1.4rem; display: flex; align-items: center; justify-content: center;
+  }
+  .ref-list { counter-reset: ref-count; }
+  .ref-list li em { color: var(--blue-700); font-style: italic; }
+
+  /* ─── ABOUT AUTHOR ────────────────────────────────────────────── */
+  .author-section {
+    background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 100%);
+  }
+  .author-card {
+    display: grid; grid-template-columns: 200px 1fr; gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 700px) { .author-card { grid-template-columns: 1fr; } }
+  .author-avatar {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 3rem; font-weight: 900;
+    color: var(--white); flex-shrink: 0; margin: 0 auto;
+    box-shadow: 0 0 0 4px var(--blue-700), 0 0 0 8px rgba(41,128,217,.2);
+  }
+  .author-name {
+    font-family: var(--display); font-size: 2rem; font-weight: 900;
+    color: var(--white); line-height: 1.1; margin-bottom: .3rem;
+  }
+  .author-name span { color: var(--blue-300); }
+  .author-tagline {
+    font-family: var(--mono); font-size: .78rem; color: var(--blue-400);
+    letter-spacing: .08em; margin-bottom: 1.2rem;
+  }
+  .author-bullets {
+    list-style: none; margin-bottom: 1.5rem;
+  }
+  .author-bullets li {
+    color: var(--blue-200); font-size: .92rem; padding: .2rem 0;
+    display: flex; gap: .6rem; align-items: flex-start;
+  }
+  .author-bullets li::before { content: '✦'; color: var(--blue-400); flex-shrink: 0; }
+  .author-bio { color: var(--blue-300); font-size: .92rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .author-langs {
+    display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem;
+  }
+  .lang-badge {
+    background: rgba(41,128,217,.2); border: 1px solid rgba(41,128,217,.4);
+    color: var(--blue-200); padding: .25rem .75rem; border-radius: 100px;
+    font-size: .8rem; font-weight: 500;
+  }
+  .author-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  .meta-chip {
+    background: var(--blue-800); color: var(--blue-200);
+    padding: .3rem .8rem; border-radius: 100px; font-size: .78rem;
+    border: 1px solid var(--blue-700);
+  }
+  .interests-box {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius-lg); padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .interests-box h4 {
+    font-family: var(--display); font-size: .95rem; font-weight: 700;
+    color: var(--blue-200); margin-bottom: .7rem;
+  }
+  .interests-list {
+    display: flex; flex-wrap: wrap; gap: .4rem;
+  }
+  .interest-tag {
+    background: rgba(41,128,217,.15); color: var(--blue-300);
+    border: 1px solid rgba(41,128,217,.3);
+    padding: .2rem .65rem; border-radius: 100px; font-size: .78rem;
+  }
+  .quotes-box { margin-top: 1.5rem; }
+  .quotes-box h4 {
+    font-family: var(--display); font-size: .95rem; font-weight: 700;
+    color: var(--blue-200); margin-bottom: 1rem;
+  }
+  .quote-item {
+    border-left: 3px solid var(--blue-500);
+    padding: .8rem 1.2rem; margin-bottom: .8rem;
+    background: rgba(255,255,255,.04); border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .quote-item p { font-size: .88rem; color: var(--blue-200); line-height: 1.65; font-style: italic; }
+  .quote-item cite { display: block; margin-top: .4rem; font-size: .78rem; color: var(--blue-400); font-style: normal; font-family: var(--mono); }
+
+  /* ─── FOOTER ──────────────────────────────────────────────────── */
+  footer {
+    background: var(--blue-950);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--blue-800);
+  }
+  footer p { color: var(--blue-500); font-size: .82rem; font-family: var(--mono); }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .concept-grid, .app-grid { grid-template-columns: 1fr; }
+    .compare-wrapper { grid-template-columns: 1fr; }
+    .compare-vs { display: none; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-logo { font-size: .9rem; }
+    .nav-links a { padding: .3rem .5rem; font-size: .7rem; }
+    section { padding: 3rem 1.2rem; }
+    .hero { min-height: 70vh; padding: 4rem 1.2rem 3rem; }
+  }
+
+  /* ─── SCROLL ANIMATION ────────────────────────────────────────── */
+  .fade-up {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── HIGHLIGHT BOX ───────────────────────────────────────────── */
+  .highlight-box {
+    background: var(--blue-100);
+    border: 1px solid var(--blue-300);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+  }
+  .highlight-box h4 {
+    font-family: var(--display); font-size: 1rem; font-weight: 700;
+    color: var(--blue-900); margin-bottom: .5rem;
+  }
+  .highlight-box p { font-size: .92rem; color: var(--blue-950); line-height: 1.78; }
+
+  /* ─── KEYWORD TAG ─────────────────────────────────────────────── */
+  .kw {
+    background: var(--blue-100); color: var(--blue-700);
+    border-radius: 3px; padding: .05rem .35rem;
+    font-family: var(--mono); font-size: .82em;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Sociolinguistics</div>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#concepts">Concepts</a></li>
+      <li><a href="#factors">Social Factors</a></li>
+      <li><a href="#figures">Figures</a></li>
+      <li><a href="#compare">vs. Sociology</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#future">Future</a></li>
+      <li><a href="#references">References</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">A Comprehensive Academic Resource</div>
+  <h1>The World of<br><span>Socio&shy;linguistics</span></h1>
+  <p class="hero-sub">Language does not live in a vacuum. It breathes with society — shaped by who we are, where we come from, and how we relate to one another.</p>
+  <div class="hero-tags">
+    <span class="tag">Language Variation</span>
+    <span class="tag">Dialect & Register</span>
+    <span class="tag">Identity & Power</span>
+    <span class="tag">Language Change</span>
+    <span class="tag">Multilingualism</span>
+    <span class="tag">Corpus Methods</span>
+    <span class="tag">Language Policy</span>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <span class="section-label">01 — What Is It?</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Defining Sociolinguistics</h2>
+
+    <div class="definition-box fade-up">
+      <p>Sociolinguistics is the study of the relationship between language and society — examining how social structures, identities, communities, and power dynamics shape, and are shaped by, language use. It investigates linguistic variation, change, attitude, and practice in real-world human contexts.</p>
+      <cite>After Trudgill (1974); Labov (1972); Hudson (1996)</cite>
+    </div>
+
+    <div class="two-col fade-up">
+      <div>
+        <p class="section-intro" style="margin-bottom:1rem;">Sociolinguistics sits at the intersection of linguistics and the social sciences. Rather than treating language as a fixed, abstract system, it asks: <strong>How does language actually work in everyday life?</strong></p>
+        <p style="color:var(--blue-700);font-size:.95rem;line-height:1.75;">Researchers in this field gather data from natural conversations, communities, institutions, and digital platforms to understand patterns of linguistic behaviour — who says what, to whom, when, in what language or variety, and why.</p>
+      </div>
+      <div>
+        <div class="highlight-box">
+          <h4>Core Questions Sociolinguistics Asks</h4>
+          <p>• How do social groups use language differently from one another?<br>• Why does language change over time and across communities?<br>• How is language used to construct and signal identity?<br>• What makes a language or dialect prestigious or stigmatised?<br>• How do societies manage multilingualism and language contact?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE CONCEPTS -->
+<section id="concepts">
+  <div class="container">
+    <span class="section-label">02 — Core Concepts</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">9 Core Concepts in Sociolinguistics</h2>
+    <p class="section-intro">Based on Janet Holmes' canonical sociolinguistic curriculum and widely adopted academic frameworks, the discipline is organised around nine foundational concepts that form the backbone of language–society interaction. (Holmes, <em>An Introduction to Sociolinguistics</em>, Chs. 1–15; EBSCO Research Starters)</p>
+
+    <div class="concept-grid">
+
+      <!-- 1. Speech Community -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">01</div>
+          <div class="concept-icon">🏘️</div>
+          <h3>Speech Community</h3>
+        </div>
+        <p class="concept-body">A distinct group of social entities who share a common spoken language variety and specific cultural norms for how that language is used. Communities can be defined by shared geographic space, institutional environments, or digital subcultures. Membership is defined by shared <em>norms</em>, not identical usage (Hymes, 1972; Labov, 1972).</p>
+        <div class="example">e.g. Academic researchers sharing genre conventions; online gaming communities with shared discourse norms</div>
+      </div>
+
+      <!-- 2. Language Variation -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">02</div>
+          <div class="concept-icon">📊</div>
+          <h3>Language Variation</h3>
+        </div>
+        <p class="concept-body">The systematic differences in language use across groups and situations. Variation is the norm, not the exception — occurring at phonological, lexical, syntactic, and pragmatic levels simultaneously.</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">Regional</span> Geographic accents and dialects driven by separation and community identity.</li>
+          <li><span class="sub-label">Social (Sociolect)</span> Variation driven by socioeconomic class, age groups, and ethnic backgrounds.</li>
+          <li><span class="sub-label">Genderlect</span> Distinct speech patterns, politeness choices, and vocabulary correlated with gender.</li>
+        </ul>
+        <div class="example">e.g. <em>"runnin'"</em> vs. <em>"running"</em> — class/register variation; AAE habitual <em>be</em></div>
+      </div>
+
+      <!-- 3. Dialect vs. Accent -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">03</div>
+          <div class="concept-icon">🗣️</div>
+          <h3>Dialect vs. Accent</h3>
+        </div>
+        <p class="concept-body">Sociolinguists maintain a precise distinction between these two layers of speech that are frequently conflated in everyday usage. Both are systematic and rule-governed — neither is "incorrect" language.</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">Accent</span> Refers purely to systemic variations in <strong>pronunciation</strong> — the way sounds are produced.</li>
+          <li><span class="sub-label">Dialect</span> A broader language variety encompassing unique <strong>pronunciation, vocabulary, and grammar</strong> rules.</li>
+          <li><span class="sub-label">Sociolect</span> A dialect associated with a particular social group rather than a geographic region.</li>
+        </ul>
+        <div class="example">e.g. Received Pronunciation (RP) vs. Cockney — different accents <em>and</em> dialects; Scottish English</div>
+      </div>
+
+      <!-- 4. Register and Style -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">04</div>
+          <div class="concept-icon">🎭</div>
+          <h3>Register and Style</h3>
+        </div>
+        <p class="concept-body">Speakers continuously adapt their linguistic output based on situational context, audience, and communicative purpose — a process Labov called <em>style-shifting</em>.</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">Register</span> Specialised jargon and vocabulary within specific professional groups or social activities — legal, medical, academic registers.</li>
+          <li><span class="sub-label">Style</span> The level of formality chosen — from casual slang with friends to highly formal speech in public presentations.</li>
+        </ul>
+        <div class="example">e.g. A doctor's bedside manner (informal register) vs. their medical report writing (formal register)</div>
+      </div>
+
+      <!-- 5. Diglossia -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">05</div>
+          <div class="concept-icon">🌍</div>
+          <h3>Diglossia</h3>
+        </div>
+        <p class="concept-body">Ferguson (1959) defined diglossia as a societal arrangement where two highly distinct varieties of the same language coexist — one serving prestige, formal functions (H = High), the other used for everyday informal interaction (L = Low). Fishman (1967) extended the concept to cover two entirely separate languages.</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">H Variety</span> Used in literature, law, religion, government — carries social prestige.</li>
+          <li><span class="sub-label">L Variety</span> Used in daily conversation, family life — carries solidarity value.</li>
+        </ul>
+        <div class="example">e.g. Arabic: Modern Standard Arabic (H) + colloquial varieties (L); Swiss German + Standard German</div>
+      </div>
+
+      <!-- 6. Code-switching & Code-mixing -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">06</div>
+          <div class="concept-icon">🔄</div>
+          <h3>Code-switching &amp; Code-mixing</h3>
+        </div>
+        <p class="concept-body">This behaviour occurs when a multilingual speaker intentionally alternates between two or more languages, dialects, or cultural varieties. It is strategically deployed to signal shared cultural identity, align with a social context, or achieve rhetorical effect — never a sign of linguistic deficiency.</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">Code-switching</span> Alternating between languages <em>across</em> sentences or turns in conversation.</li>
+          <li><span class="sub-label">Code-mixing</span> Inserting words or phrases from one language <em>within</em> a single sentence.</li>
+        </ul>
+        <div class="example">e.g. Spanglish: <em>"Let's go al mercado, ¿okay?"</em> — intra-sentential mixing</div>
+      </div>
+
+      <!-- 7. Language Maintenance, Shift & Death -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">07</div>
+          <div class="concept-icon">⏳</div>
+          <h3>Language Maintenance, Shift &amp; Death</h3>
+        </div>
+        <p class="concept-body">These terms map the cultural trajectory and survival of languages over time, measuring the vitality of a language within its speech community across generations (Fishman, 1991).</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">Maintenance</span> A community successfully preserves its native language across generations despite pressure from dominant surrounding languages.</li>
+          <li><span class="sub-label">Shift</span> A community gradually replaces its primary language with a more socioeconomically dominant alternative.</li>
+          <li><span class="sub-label">Death</span> Occurs when a language loses its last remaining native speaker — extinction of a communicative system.</li>
+        </ul>
+        <div class="example">e.g. Welsh (maintained through policy); Irish (shifted, now revitalised); Cornish (declared extinct, partially revived)</div>
+      </div>
+
+      <!-- 8. Linguistic Competence vs. Performance -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">08</div>
+          <div class="concept-icon">🧠</div>
+          <h3>Linguistic Competence vs. Performance</h3>
+        </div>
+        <p class="concept-body">Coined by Chomsky but substantially reworked by sociolinguists — particularly Hymes — this distinction separates what a speaker <em>knows</em> about language from what they <em>do</em> with it in real social contexts.</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">Competence</span> The internal, unconscious knowledge of structural grammar rules shared by an idealised speaker-hearer.</li>
+          <li><span class="sub-label">Performance</span> The dynamic, real-world deployment of language inside varied social contexts — including hesitations, repairs, slips.</li>
+          <li><span class="sub-label">Communicative Competence</span> Hymes' broader sociolinguistic ability: selecting language that is not only grammatical but also <em>socially appropriate</em> to the setting, participant, and purpose.</li>
+        </ul>
+        <div class="example">e.g. Knowing the grammar of formal English (competence) vs. knowing when to use it and with whom (communicative competence)</div>
+      </div>
+
+      <!-- 9. Pidgins and Creoles -->
+      <div class="concept-card fade-up">
+        <div class="concept-card-header">
+          <div class="concept-num">09</div>
+          <div class="concept-icon">🌐</div>
+          <h3>Pidgins and Creoles</h3>
+        </div>
+        <p class="concept-body">These represent dynamic contact languages that emerge when speakers without a shared language must communicate — typically in trade, colonial, or post-colonial contexts. They offer a remarkable window into the processes of language creation and change.</p>
+        <ul class="sub-concepts">
+          <li><span class="sub-label">Pidgin</span> A simplified contact language with basic grammar and limited vocabulary, used instrumentally between groups with no shared tongue. No one's native language.</li>
+          <li><span class="sub-label">Creole</span> A stable, structurally rich natural language that develops when a pidgin is passed to a new generation as their <em>first</em> language — undergoing full grammatical elaboration.</li>
+        </ul>
+        <div class="example">e.g. Tok Pisin (Papua New Guinea) — English-lexified creole; Haitian Creole — French-based creole</div>
+      </div>
+
+    </div>
+
+    <!-- Holmes framework note -->
+    <div class="highlight-box fade-up" style="margin-top:2.5rem;">
+      <h4>Framework Note — Holmes' Canonical Curriculum</h4>
+      <p>Janet Holmes' <em>An Introduction to Sociolinguistics</em> (now in its 4th edition, Routledge, 2013) organises the discipline across 15 chapters covering these 9 core concepts. While different scholars emphasise different groupings, these nine areas represent the most consistently agreed-upon backbone of introductory and advanced sociolinguistics curricula worldwide. Additional concepts including <strong>Prestige</strong>, <strong>Language Attitudes</strong>, <strong>Social Networks</strong>, <strong>Language Contact</strong>, <strong>Language Policy</strong>, and <strong>The Linguistic Variable</strong> are treated as important extensions within or alongside this core — covered in the sections below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL FACTORS -->
+<section id="factors">
+  <div class="container">
+    <span class="section-label">03 — Social Factors</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Key Social Factors in Language Variation</h2>
+    <p class="section-intro">Sociolinguists have identified a consistent set of social dimensions that correlate with patterned linguistic variation across communities.</p>
+
+    <div class="fade-up" style="overflow-x:auto;">
+      <table class="factor-table">
+        <thead>
+          <tr>
+            <th>Social Factor</th>
+            <th>How It Shapes Language</th>
+            <th>Key Finding / Example</th>
+            <th>Associated Researcher(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="factor-badge">Social Class</span></td>
+            <td>Class correlates powerfully with phonological, lexical, and grammatical choices. Standard varieties tend to carry overt prestige associated with higher classes.</td>
+            <td>Lower-class New York speakers produced more post-vocalic /r/ in formal styles, demonstrating class awareness of prestige norms.</td>
+            <td>Labov (1966), Trudgill (1974)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Gender</span></td>
+            <td>Women tend to use more standard forms than men of the same social class (<em>gender paradox</em>); they also lead in language change. Gender is increasingly analysed as a performed identity rather than a binary category.</td>
+            <td>Women in Norwich used more standard -ing forms than men; yet women also led sound changes in progress in many communities.</td>
+            <td>Trudgill (1972), Labov (1990), Eckert (2000)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Age</span></td>
+            <td>Age grading vs. language change: speakers may shift language as they age (age grading) or stable cohort differences may represent genuine change in progress. Adolescence is a critical period for indexing social identity through language.</td>
+            <td>Adolescents in Eckert's Michigan study showed the sharpest vowel shifts, using language as identity capital.</td>
+            <td>Labov (1966), Eckert (1989)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Ethnicity</span></td>
+            <td>Ethnic identity is a powerful organising principle of linguistic variation. Ethnolects — varieties associated with ethnic groups — carry indexical social meaning and serve solidarity functions.</td>
+            <td>African American English (AAE) has systematic grammatical features (habitual <em>be</em>, copula deletion) that mark ethnic identity and solidarity.</td>
+            <td>Labov (1972), Smitherman (1977), Green (2002)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Socioeconomic Status</span></td>
+            <td>Access to economic resources correlates with exposure to and use of prestige varieties. Education, occupation, and income interact with language norms and opportunities.</td>
+            <td>Bernstein's elaborated/restricted code debate centred on middle-class vs. working-class children's access to academic language forms.</td>
+            <td>Bernstein (1971)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Geography / Region</span></td>
+            <td>Regional dialects emerge from geographic separation and community identity. Dialect levelling occurs when regional features converge toward supraregional norms due to mobility and media.</td>
+            <td>Estuary English spread from the Thames Estuary outward as a compromise variety between RP and Cockney.</td>
+            <td>Trudgill (1986), Kerswill (2003)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Education</span></td>
+            <td>Formal education exposes speakers to standard varieties and academic registers, influencing language attitudes, code-switching abilities, and social mobility.</td>
+            <td>Speakers with more formal education tend to produce more standard variants in formal contexts and show sharper style-shifting.</td>
+            <td>Trudgill (1974)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Network Structure</span></td>
+            <td>Dense, multiplex networks (where ties are varied and overlapping) support non-standard vernacular maintenance; loose networks facilitate contact-induced change and innovation.</td>
+            <td>Belfast working-class women in tightly-knit communities maintained local Belfast vowel variants longer than those with weaker ties.</td>
+            <td>Milroy & Milroy (1985)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Religion</span></td>
+            <td>Religious communities may maintain distinct speech varieties, conservative linguistic practices, or specialised registers (liturgical language), shaping both in-group identity and inter-group relations.</td>
+            <td>Pennsylvania German maintained by the Old Order Amish and Mennonite communities as a marker of religious-ethnic identity.</td>
+            <td>Fought (2006)</td>
+          </tr>
+          <tr>
+            <td><span class="factor-badge">Occupation</span></td>
+            <td>Professional contexts demand specialised registers, jargon, and discourse norms. Workplace language is a site of power, identity, and institutional socialisation.</td>
+            <td>Medical discourse analysis reveals how doctors' language encodes authority and patient compliance.</td>
+            <td>Gumperz (1982), Holmes (2006)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PROMINENT FIGURES -->
+<section id="figures">
+  <div class="container">
+    <span class="section-label">04 — Prominent Figures</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Founding Voices & Leading Scholars</h2>
+    <p class="section-intro">These researchers established, shaped, and continue to advance the discipline of sociolinguistics.</p>
+
+    <div class="figures-grid">
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">WL</div>
+        <h3>William Labov</h3>
+        <div class="figure-years">b. 1927 — USA</div>
+        <p>The father of variationist sociolinguistics. His landmark Martha's Vineyard (1963) and New York Department Store (1966) studies demonstrated that phonological variation correlates systematically with social class, style, and identity. Pioneered the quantitative paradigm.</p>
+        <span class="figure-tag">Variation Theory · AAVE · Language Change</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">DH</div>
+        <h3>Dell Hymes</h3>
+        <div class="figure-years">1927–2009 — USA</div>
+        <p>Developed the ethnography of communication and the SPEAKING model for analysing communicative events. Introduced the crucial concept of <em>communicative competence</em> — knowing not only grammar but also the social norms of language use.</p>
+        <span class="figure-tag">Ethnography of Communication · SPEAKING Model</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">PT</div>
+        <h3>Peter Trudgill</h3>
+        <div class="figure-years">b. 1943 — UK</div>
+        <p>Extended Labovian methods to British English in his seminal Norwich study (1974), exploring social class, gender, and stylistic variation. Developed theories of dialect contact and new-dialect formation, including interdialect and dialect levelling.</p>
+        <span class="figure-tag">British Dialectology · Dialect Contact · Levelling</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">JF</div>
+        <h3>Joshua Fishman</h3>
+        <div class="figure-years">1926–2015 — USA</div>
+        <p>Extended Ferguson's diglossia concept and developed frameworks for studying language maintenance, language shift, and reversing language shift (RLS). His work on sociology of language is indispensable for language policy and minority language studies.</p>
+        <span class="figure-tag">Diglossia · Language Maintenance · RLS</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">JG</div>
+        <h3>John J. Gumperz</h3>
+        <div class="figure-years">1922–2013 — USA/India</div>
+        <p>Pioneered interactional sociolinguistics, analysing how <em>contextualisation cues</em> guide conversational interpretation. His work on cross-cultural communication and conversational inference exposed sources of miscommunication across ethnic boundaries.</p>
+        <span class="figure-tag">Interactional Sociolinguistics · Code-switching</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">PE</div>
+        <h3>Penelope Eckert</h3>
+        <div class="figure-years">b. 1942 — USA</div>
+        <p>Introduced the ethnographic lens to variationist sociolinguistics through her Jocks-and-Burnouts study. Developed the <em>three waves of variation studies</em> framework and theorised <em>style</em> as active social meaning-making rather than mere correlation.</p>
+        <span class="figure-tag">Style · Third Wave · Communities of Practice</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">NF</div>
+        <h3>Norman Fairclough</h3>
+        <div class="figure-years">b. 1941 — UK</div>
+        <p>Developed Critical Discourse Analysis (CDA), arguing that language is a form of social practice through which power relations are constructed, reproduced, and contested. His three-dimensional framework analyses text, discourse practice, and social practice.</p>
+        <span class="figure-tag">Critical Discourse Analysis · Power · Ideology</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">BB</div>
+        <h3>Basil Bernstein</h3>
+        <div class="figure-years">1924–2000 — UK</div>
+        <p>Examined how social class shapes linguistic codes — proposing a distinction between <em>elaborated</em> (context-independent) and <em>restricted</em> (context-dependent) codes and their role in educational inequality. Highly influential and hotly debated.</p>
+        <span class="figure-tag">Codes · Education · Social Reproduction</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">JH</div>
+        <h3>Janet Holmes</h3>
+        <div class="figure-years">b. 1947 — New Zealand</div>
+        <p>Leading figure in gender and language and workplace discourse. Her New Zealand Wellington Corpus work and communities of practice research on workplace humour, politeness, and leadership exemplify applied sociolinguistics at its best.</p>
+        <span class="figure-tag">Gender & Language · Workplace Discourse · CoP</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">CF</div>
+        <h3>Charles Ferguson</h3>
+        <div class="figure-years">1921–1998 — USA</div>
+        <p>Defined the concept of <em>diglossia</em> (1959) and contributed foundational work on simplified registers (baby talk, foreigner talk) and language standardisation. A key figure in establishing the social study of language institutionally.</p>
+        <span class="figure-tag">Diglossia · Simplified Registers · Standardisation</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">LM</div>
+        <h3>Lesley Milroy</h3>
+        <div class="figure-years">1944–2004 — UK</div>
+        <p>Her Belfast study introduced <em>social network analysis</em> into sociolinguistics, demonstrating that the density and multiplexity of social ties predict linguistic norm enforcement and resistance to standard language pressures.</p>
+        <span class="figure-tag">Social Network Theory · Belfast Vernacular</span>
+      </div>
+
+      <div class="figure-card fade-up">
+        <div class="figure-initials">JB</div>
+        <h3>Jan Blommaert</h3>
+        <div class="figure-years">1961–2021 — Belgium</div>
+        <p>Brought a sociolinguistics of mobility, superdiversity, and inequality to the fore. His work connected local language practices to global orders of indexicality, and pioneered the analysis of language in digital and online spaces.</p>
+        <span class="figure-tag">Superdiversity · Mobility · Indexicality</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <div class="container">
+    <span class="section-label">05 — Disciplinary Boundary</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Sociolinguistics vs. Sociology of Language</h2>
+    <p class="section-intro">Often confused, these two fields share an interest in language and society but differ fundamentally in their orientation, method, and primary object of inquiry.</p>
+
+    <div class="compare-wrapper fade-up">
+      <div class="compare-panel left">
+        <h3>Sociolinguistics</h3>
+        <ul class="compare-list">
+          <li>The primary object of study is <strong>language</strong> — specifically, how linguistic structures and forms vary across social groups.</li>
+          <li>Linguistic data (phonemes, morphemes, syntactic structures) are the central units of analysis.</li>
+          <li>Social factors serve as independent variables to explain linguistic variation and change.</li>
+          <li>Methods are largely linguistic and empirical: variationist analysis, discourse analysis, corpus methods, ethnography of communication.</li>
+          <li>Research questions: <em>How does social class affect vowel production? How do speakers shift registers?</em></li>
+          <li>Grounded in structural linguistics, especially post-Saussurean and Chomskyan frameworks, extended socially.</li>
+          <li>Key journal: <em>Language in Society</em>; <em>Journal of Sociolinguistics</em></li>
+        </ul>
+      </div>
+      <div class="compare-vs">vs.</div>
+      <div class="compare-panel right">
+        <h3>Sociology of Language</h3>
+        <ul class="compare-list">
+          <li>The primary object of study is <strong>society</strong> — specifically, how language functions within broader social structures and institutions.</li>
+          <li>Social phenomena (institutions, power structures, group identities) are the central units of analysis.</li>
+          <li>Language is the lens through which social processes are examined and explained.</li>
+          <li>Methods are largely sociological: surveys, social statistics, institutional analysis, policy studies, ethnography.</li>
+          <li>Research questions: <em>Why is one language chosen over another in official contexts? How does language policy reproduce inequality?</em></li>
+          <li>Grounded in sociological theory: Durkheim, Weber, Goffman, Bourdieu, Foucault.</li>
+          <li>Key scholars: Joshua Fishman, Pierre Bourdieu, Basil Bernstein</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box fade-up" style="margin-top:2rem;">
+      <h4>The Fishman Formulation</h4>
+      <p>Joshua Fishman offered perhaps the cleanest distinction: <strong>Sociolinguistics</strong> asks <em>"Who speaks what language (or variety) to whom, when, and why?"</em> from a linguistic standpoint. <strong>Sociology of Language</strong> asks the same question but to understand society — its structures, norms, and power arrangements — rather than to understand the language itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="applications">
+  <div class="container">
+    <span class="section-label">06 — Practical Applications</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Where Sociolinguistics Makes a Difference</h2>
+    <p class="section-intro">Sociolinguistic research is not merely theoretical. Its findings have direct implications for education, law, healthcare, policy, and technology.</p>
+
+    <div class="app-grid">
+
+      <div class="app-card fade-up">
+        <div class="app-card-header">
+          <span class="icon">🏫</span>
+          <h3>Language Education</h3>
+        </div>
+        <div class="app-card-body">
+          <p>Sociolinguistics informs second language teaching (SLA), curriculum design, and literacy instruction by emphasising communicative competence over grammatical correctness alone.</p>
+          <ul>
+            <li>Dialect-aware pedagogy in multilingual classrooms</li>
+            <li>Academic language scaffolding for EAL learners</li>
+            <li>Genre-based approaches to writing instruction</li>
+            <li>Language attitude interventions to reduce stigma</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="app-card fade-up">
+        <div class="app-card-header">
+          <span class="icon">⚖️</span>
+          <h3>Forensic Linguistics</h3>
+        </div>
+        <div class="app-card-body">
+          <p>Language analysis assists courts and legal proceedings by identifying speakers, authenticating documents, and identifying linguistic bias in legal settings.</p>
+          <ul>
+            <li>Speaker identification and profiling</li>
+            <li>Authorship attribution of texts</li>
+            <li>Analysis of police interview language</li>
+            <li>Interpreting rights and accessibility in courtrooms</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="app-card fade-up">
+        <div class="app-card-header">
+          <span class="icon">🏛️</span>
+          <h3>Language Policy</h3>
+        </div>
+        <div class="app-card-body">
+          <p>Governments and international bodies draw on sociolinguistic research to make informed decisions about official languages, minority rights, and language education policy.</p>
+          <ul>
+            <li>Language revitalisation programmes (Welsh, Māori, Irish)</li>
+            <li>Bilingual education policy design</li>
+            <li>Linguistic human rights frameworks</li>
+            <li>Immigration language testing policy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="app-card fade-up">
+        <div class="app-card-header">
+          <span class="icon">🏥</span>
+          <h3>Healthcare Communication</h3>
+        </div>
+        <div class="app-card-body">
+          <p>Understanding language barriers and communication styles improves patient outcomes, informed consent processes, and health equity in diverse clinical settings.</p>
+          <ul>
+            <li>Medical interpreter training informed by pragmatics</li>
+            <li>Doctor–patient power dynamics analysis</li>
+            <li>Health literacy and plain language campaigns</li>
+            <li>Cross-cultural communication in diagnosis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="app-card fade-up">
+        <div class="app-card-header">
+          <span class="icon">💻</span>
+          <h3>Natural Language Processing</h3>
+        </div>
+        <div class="app-card-body">
+          <p>Sociolinguistic insights are increasingly critical for building fair, inclusive, and accurate AI language systems that handle real-world variation.</p>
+          <ul>
+            <li>Training NLP models on dialectal and non-standard data</li>
+            <li>Bias detection in speech recognition systems (e.g. AAE)</li>
+            <li>Sentiment analysis that accounts for register and irony</li>
+            <li>Multilingual and code-switched data modelling</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="app-card fade-up">
+        <div class="app-card-header">
+          <span class="icon">📣</span>
+          <h3>Media & Communication</h3>
+        </div>
+        <div class="app-card-body">
+          <p>Discourse analysis of news, social media, and political speech reveals how language constructs ideologies, shapes public opinion, and reinforces or challenges social hierarchies.</p>
+          <ul>
+            <li>Critical analysis of media representations of minority groups</li>
+            <li>Political rhetoric and presupposition analysis</li>
+            <li>Language of advertising and consumer identity</li>
+            <li>Digital discourse and social media language change</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <span class="section-label">07 — Key Tools & Methods</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">The Sociolinguist's Toolkit</h2>
+    <p class="section-intro">Sociolinguistic research draws on a rich mix of quantitative and qualitative methods, software tools, and data resources.</p>
+
+    <div class="tools-grid fade-up">
+
+      <div class="tool-card">
+        <span class="tool-type">Fieldwork</span>
+        <h4>Sociolinguistic Interview</h4>
+        <p>The primary data-collection method in variationist work. Labov's interview design minimises the Observer's Paradox through task stratification: wordlists → reading passages → careful speech → spontaneous vernacular.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Quantitative Analysis</span>
+        <h4>Goldvarb / Rbrul</h4>
+        <p>Statistical tools for multivariate analysis of linguistic variables. Rbrul (Johnson 2009) extends Goldvarb into R, allowing continuous predictors and mixed-effects modelling for large-scale variation studies.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Corpus Tools</span>
+        <h4>AntConc</h4>
+        <p>A free concordance programme for corpus-based linguistic analysis. Widely used for keyword analysis, collocate identification, and frequency profiling of sociolinguistic features in text corpora.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Acoustic Analysis</span>
+        <h4>Praat</h4>
+        <p>Industry-standard phonetic analysis software used to measure vowel formants (F1, F2), pitch contours, duration, and other acoustic properties central to sociophonetic variation studies.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Transcription</span>
+        <h4>ELAN</h4>
+        <p>Multi-tier annotation software for transcribing and coding audio-visual data. Essential for interactional sociolinguistics, conversation analysis, and multimodal discourse research.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Statistical Computing</span>
+        <h4>R (+ tidyverse, lme4)</h4>
+        <p>The dominant platform for quantitative sociolinguistics. Mixed-effects regression models in lme4 now enable rigorous analysis of speaker and word as random effects simultaneously.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Corpus Resource</span>
+        <h4>COCA / BNC / COHA</h4>
+        <p>Large reference corpora (Corpus of Contemporary American English, British National Corpus, Corpus of Historical American English) used to track diachronic and synchronic lexical and grammatical variation.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Qualitative Analysis</span>
+        <h4>ATLAS.ti / NVivo</h4>
+        <p>Qualitative data analysis platforms for coding and thematically organising ethnographic fieldnotes, interview transcripts, and discourse data used in interpretive sociolinguistic research.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Perception Studies</span>
+        <h4>Matched-Guise Technique</h4>
+        <p>A classic experimental method where participants rate the same speaker (using different language varieties) on social dimensions. Reveals covert attitudes about languages and dialects without triggering social desirability bias.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Digital Analysis</span>
+        <h4>Linguistic Inquiry & Word Count (LIWC)</h4>
+        <p>A text analysis tool that categorises words into psychological and social categories. Used in sociolinguistics and computational social science for large-scale analysis of social media, political speeches, and online discourse.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Geolinguistics</span>
+        <h4>Dialect Survey Tools / GIS</h4>
+        <p>Geographic Information Systems linked to dialect survey data allow visualisation of isoglosses (dialect boundaries), innovation spread, and the geographic diffusion of language change over time.</p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-type">Discourse Method</span>
+        <h4>Conversation Analysis (CA)</h4>
+        <p>A micro-level method for analysing turn-taking, repair sequences, and interactional organisation. CA insists on detailed transcription (Jefferson notation) and analysis of talk-in-interaction without importing prior social categories.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY / WHERE IT WAS -->
+<section id="history">
+  <div class="container">
+    <span class="section-label">08 — Historical Development</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Where Sociolinguistics Has Been</h2>
+    <p class="section-intro">From dialect geography to digital discourse, the field has evolved dramatically over 150 years.</p>
+
+    <div class="timeline fade-up">
+
+      <div class="timeline-item">
+        <span class="timeline-year">1870s–1900s</span>
+        <h4>Dialect Geography & the Neogrammarians</h4>
+        <p>Systematic mapping of regional dialects in Europe (German, French, English) via fieldwork surveys established the empirical foundation for understanding geographic variation. The Neogrammarians proposed exceptionless sound laws, while dialect maps revealed complex patterns that defied neat boundaries.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">1916</span>
+        <h4>Saussure's Course in General Linguistics</h4>
+        <p>Ferdinand de Saussure's posthumous publication established the <em>langue/parole</em> distinction — paradoxically marginalising social context from mainstream linguistics for decades, creating the very gap that sociolinguistics would eventually fill.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">1959</span>
+        <h4>Ferguson's Diglossia</h4>
+        <p>Charles Ferguson published his landmark paper defining diglossia, establishing a framework for understanding how two varieties coexist in the same speech community with distinct social functions — a cornerstone of the sociology of language.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">1963–1966</span>
+        <h4>Labov Founds Variationist Sociolinguistics</h4>
+        <p>William Labov's Martha's Vineyard and New York City studies demonstrated that phonological variation is systematic and socially conditioned. He introduced the quantitative study of linguistic variables, transforming sociolinguistics into an empirical science.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">1966–1972</span>
+        <h4>Hymes, Gumperz & the Ethnography of Communication</h4>
+        <p>Dell Hymes coined <em>communicative competence</em> (1966) and developed the SPEAKING framework. John Gumperz introduced interactional sociolinguistics and code-switching as fields of inquiry, broadening the scope beyond phonology to interaction and context.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">1970s–1980s</span>
+        <h4>Gender, Class & the British Tradition</h4>
+        <p>Trudgill's Norwich study (1974) and Milroy's Belfast network study (1980) established a British variationist tradition. Research on gender and language burgeoned. Bernstein's code theory generated intense debate about language and social reproduction.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">1980s–1990s</span>
+        <h4>Critical Turn & Discourse Analysis</h4>
+        <p>Critical Discourse Analysis (CDA) emerged, led by Fairclough, Wodak, and van Dijk, connecting linguistic analysis to critical social theory. Language was reconceptualised as a site of ideological struggle. Communities of Practice (Lave & Wenger; Eckert & McConnell-Ginet) offered a new social unit of analysis.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">2000s</span>
+        <h4>Third Wave & Style</h4>
+        <p>Eckert's Third Wave framework reconceptualised variation as <em>indexical style</em> — speakers actively use variation to project social personas. The social meaning of variables became the central analytic concern, moving beyond mere correlation to interpretation.</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-year">2010s–Present</span>
+        <h4>Digital Sociolinguistics & Superdiversity</h4>
+        <p>Blommaert's superdiversity framework and digital sociolinguistics have reshaped the field to account for globalised, mobile, and digitally mediated language practices. The study of language online, AI-mediated communication, and linguistic landscapes has expanded the field's reach.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="container">
+    <span class="section-label">09 — Future Directions</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Where Is Sociolinguistics Going?</h2>
+    <p class="section-intro">The field stands at a productive crossroads, pushed by digital transformation, AI, and growing awareness of linguistic justice.</p>
+
+    <div class="future-grid">
+
+      <div class="future-card fade-up">
+        <div class="num">01</div>
+        <h4>Digital & Online Sociolinguistics</h4>
+        <p>Social media, messaging apps, and online communities are new sites of unprecedented linguistic variation and change. Researchers are developing new frameworks for <em>computer-mediated communication</em> (CMC), analysing how identity, style, and community operate in digital spaces.</p>
+      </div>
+
+      <div class="future-card fade-up">
+        <div class="num">02</div>
+        <h4>AI, NLP & Language Bias</h4>
+        <p>As large language models become pervasive, sociolinguists are increasingly called upon to identify and mitigate dialect bias in AI systems. Questions of whose language is centred in AI training data are now sociolinguistic equity questions with material consequences.</p>
+      </div>
+
+      <div class="future-card fade-up">
+        <div class="num">03</div>
+        <h4>Superdiversity & Translanguaging</h4>
+        <p>Growing global mobility produces communities of unprecedented linguistic complexity. <em>Translanguaging</em> (García & Wei) reconceptualises multilingualism as a fluid, integrated linguistic repertoire — moving beyond discrete language categories.</p>
+      </div>
+
+      <div class="future-card fade-up">
+        <div class="num">04</div>
+        <h4>Linguistic Landscape Studies</h4>
+        <p>The analysis of language in public space — signage, graffiti, monuments — has grown into a vibrant subfield. Digital linguistic landscapes (websites, apps, geolocated platforms) are extending the approach into new domains.</p>
+      </div>
+
+      <div class="future-card fade-up">
+        <div class="num">05</div>
+        <h4>Corpus Sociolinguistics</h4>
+        <p>Combining corpus methods with sociolinguistic frameworks allows researchers to track variation and change across millions of words with demographic metadata, enabling more generalisable, scalable analyses of sociolinguistic patterns.</p>
+      </div>
+
+      <div class="future-card fade-up">
+        <div class="num">06</div>
+        <h4>Language & Inequality / Justice</h4>
+        <p>A growing body of work connects sociolinguistics to language rights, linguistic justice, raciolinguistics, and decolonial approaches to language. The question is not just <em>how</em> language varies, but what the social consequences of that variation are for marginalised communities.</p>
+      </div>
+
+      <div class="future-card fade-up">
+        <div class="num">07</div>
+        <h4>Sociophonetics & Acoustic Methods</h4>
+        <p>Advances in acoustic analysis, automated forced alignment, and large speech corpora are enabling sociophonetics at unprecedented scale, revealing fine-grained social meaning encoded in subtle phonetic variation invisible to ear-based analysis.</p>
+      </div>
+
+      <div class="future-card fade-up">
+        <div class="num">08</div>
+        <h4>What Will Sociolinguistics Become?</h4>
+        <p>As boundaries blur between linguistics, data science, and social theory, future sociolinguistics will likely be more computational, more attuned to non-Western language ecologies, and more explicitly committed to the communities it studies — moving toward collaborative, community-based research paradigms.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="container">
+    <span class="section-label">10 — Key References</span>
+    <div class="section-title-line"></div>
+    <h2 class="section-title">Essential Reading</h2>
+    <p class="section-intro">A curated list of foundational and influential works in sociolinguistics for researchers, teachers, and students.</p>
+
+    <div class="two-col fade-up">
+      <div>
+        <h3 style="font-family:var(--display);color:var(--blue-800);margin-bottom:1rem;font-size:1.1rem;">Foundational Texts</h3>
+        <ul class="ref-list">
+          <li>Labov, W. (1972). <em>Sociolinguistic patterns.</em> University of Pennsylvania Press.</li>
+          <li>Hymes, D. (1974). <em>Foundations in sociolinguistics: An ethnographic approach.</em> University of Pennsylvania Press.</li>
+          <li>Trudgill, P. (1974). <em>The social differentiation of English in Norwich.</em> Cambridge University Press.</li>
+          <li>Ferguson, C. A. (1959). Diglossia. <em>Word, 15</em>(2), 325–340.</li>
+          <li>Fishman, J. A. (1967). Bilingualism with and without diglossia. <em>Journal of Social Issues, 23</em>(2), 29–38.</li>
+          <li>Milroy, L. (1980). <em>Language and social networks.</em> Blackwell.</li>
+          <li>Bernstein, B. (1971). <em>Class, codes and control (Vol. 1).</em> Routledge.</li>
+          <li>Gumperz, J. J. (1982). <em>Discourse strategies.</em> Cambridge University Press.</li>
+          <li>Labov, W. (1963). The social motivation of a sound change. <em>Word, 19</em>, 273–309.</li>
+          <li>Hudson, R. A. (1996). <em>Sociolinguistics</em> (2nd ed.). Cambridge University Press.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family:var(--display);color:var(--blue-800);margin-bottom:1rem;font-size:1.1rem;">Contemporary & Advanced Reading</h3>
+        <ul class="ref-list">
+          <li>Eckert, P. (2000). <em>Linguistic variation as social practice.</em> Blackwell.</li>
+          <li>Eckert, P. (2012). Three waves of variation study. <em>Annual Review of Anthropology, 41</em>, 87–100.</li>
+          <li>Fairclough, N. (2001). <em>Language and power</em> (2nd ed.). Longman.</li>
+          <li>Bucholtz, M., & Hall, K. (2005). Identity and interaction. <em>Discourse Studies, 7</em>(4–5), 585–614.</li>
+          <li>Blommaert, J. (2010). <em>The sociolinguistics of globalisation.</em> Cambridge University Press.</li>
+          <li>García, O., & Wei, L. (2014). <em>Translanguaging: Language, bilingualism and education.</em> Palgrave Macmillan.</li>
+          <li>Holmes, J. (2013). <em>An introduction to sociolinguistics</em> (4th ed.). Routledge.</li>
+          <li>Meyerhoff, M. (2018). <em>Introducing sociolinguistics</em> (3rd ed.). Routledge.</li>
+          <li>Labov, W. (2001). <em>Principles of linguistic change: Social factors.</em> Blackwell.</li>
+          <li>Wodak, R., & Meyer, M. (Eds.). (2009). <em>Methods of critical discourse analysis</em> (2nd ed.). Sage.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box fade-up" style="margin-top:2rem;">
+      <h4>Key Journals in Sociolinguistics</h4>
+      <p><strong>Language in Society</strong> (Cambridge) · <strong>Journal of Sociolinguistics</strong> (Wiley) · <strong>Language Variation and Change</strong> (Cambridge) · <strong>International Journal of Bilingualism</strong> (Sage) · <strong>Applied Linguistics</strong> (Oxford) · <strong>Discourse & Society</strong> (Sage) · <strong>Journal of Pragmatics</strong> (Elsevier) · <strong>Language Policy</strong> (Springer) · <strong>Journal of Language and Social Psychology</strong> (Sage)</p>
+    </div>
+
+    <div class="highlight-box fade-up">
+      <h4>Related Fields & Disciplines</h4>
+      <p><strong>Applied Linguistics</strong> — practical application of linguistic theory to real-world language problems<br>
+      <strong>Corpus Linguistics</strong> — large-scale empirical analysis of language in use<br>
+      <strong>Pragmatics</strong> — meaning in context, speech acts, implicature<br>
+      <strong>Discourse Analysis</strong> — analysis of language above the sentence level<br>
+      <strong>Anthropological Linguistics</strong> — language in cultural and anthropological context<br>
+      <strong>Language Acquisition</strong> — how children and adults acquire language in social settings<br>
+      <strong>Psycholinguistics</strong> — mental processes underlying language production and comprehension<br>
+      <strong>Computational Linguistics / NLP</strong> — modelling language with computational methods</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT THE AUTHOR -->
+<section id="about" class="author-section">
+  <div class="container">
+    <span class="section-label" style="color:var(--blue-400);">About the Author</span>
+    <div class="section-title-line" style="background:var(--blue-500);"></div>
+
+    <div class="author-card fade-up">
+      <div>
+        <div class="author-avatar">SAH</div>
+      </div>
+      <div>
+        <div class="author-name">Stephen A. <span>Howard</span></div>
+        <div class="author-tagline">Applied Linguist · Corpus Linguistics & Phraseology Researcher · MEd in TESOL · Polyglot</div>
+
+        <ul class="author-bullets">
+          <li>A High-Spirited Individual in a Fast-Moving World</li>
+          <li>A Well-Loved and Fully Fledged Teacher</li>
+          <li>A Thrill-Seeking Reader</li>
+          <li>Being a Logophile Enlivens My Life!</li>
+          <li>Quietly Captivating Fellow</li>
+        </ul>
+
+        <div class="author-langs">
+          <span class="lang-badge">🇬🇧 English</span>
+          <span class="lang-badge">🇨🇳 Chinese</span>
+          <span class="lang-badge">🇮🇹 Italian</span>
+          <span class="lang-badge">🇹🇭 Thai</span>
+        </div>
+
+        <div class="author-meta">
+          <span class="meta-chip">Applied Linguistics</span>
+          <span class="meta-chip">Corpus Linguistics</span>
+          <span class="meta-chip">Phraseology</span>
+          <span class="meta-chip">MEd TESOL</span>
+          <span class="meta-chip">Academic Writing</span>
+          <span class="meta-chip">Creative Writing</span>
+          <span class="meta-chip">Polyglot</span>
+        </div>
+
+        <p class="author-bio">Hello, my name is Thien — you can address me as <strong style="color:var(--blue-200);">Stephen (Stephen A. Howard)</strong>. As a passionate and enterprising educator and content creator, I have always had a burning desire to push back the frontiers of knowledge and spread the word with creativity, inspiration, and kindness (CIK).</p>
+
+        <p class="author-bio">By 2019, I was known for my fertile imagination in every word I had written in my blogs. It was not until 2021 that I launched my first podcast, <em>Mirth and a Fountain of Delight</em> — my second home to make ideas visible, shareable, and amplified. With combined knowledge and skills, I also assisted clients in building and maintaining their digital presence with astute observations for the passage of time.</p>
+
+        <p class="author-bio">My passion lies in creating superbly efficient writing frameworks for students — frameworks that are devastatingly effective at unlocking their confidence and empowering them to articulate complex ideas with precision and power. I strive to seize the marvellous opportunity to move forward, broaden my horizons, boost my skills, convey meaningful messages, and become a more adaptable and capable individual.</p>
+
+        <div class="interests-box">
+          <h4>Research Interests</h4>
+          <div class="interests-list">
+            <span class="interest-tag">Phraseology</span>
+            <span class="interest-tag">Corpus Linguistics</span>
+            <span class="interest-tag">Vocabulary Studies</span>
+            <span class="interest-tag">Academic Writing</span>
+            <span class="interest-tag">Creative Writing</span>
+            <span class="interest-tag">Storytelling</span>
+          </div>
+        </div>
+
+        <div class="quotes-box">
+          <h4>Favourite Quotes</h4>
+          <div class="quote-item">
+            <p>Hard work is going to pay off in spades.</p>
+          </div>
+          <div class="quote-item">
+            <p>If you always put limits on everything you do, physical or anything else, it will spread into your work and into your life. There are no limits. There are only plateaus, and you must not stay there, you must go beyond them.</p>
+            <cite>— Bruce Lee</cite>
+          </div>
+          <div class="quote-item">
+            <p>Success comes not from slavishly imitating, but from understanding the fundamentals.</p>
+            <cite>— Stephen A. Howard</cite>
+          </div>
+          <div class="quote-item">
+            <p>Language is the dress of thought.</p>
+            <cite>— Samuel Johnson</cite>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Sociolinguistics: A Comprehensive Resource · Compiled by Stephen A. Howard · Applied Linguist & Corpus Linguistics Researcher</p>
+  <p style="margin-top:.5rem;color:var(--blue-700);">"Language is the dress of thought." — Samuel Johnson</p>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur
+        ? 'var(--white)' : '';
+      a.style.borderColor = a.getAttribute('href') === '#' + cur
+        ? 'var(--blue-400)' : '';
+    });
+  });
+</script>
+</body>
+</html>
